@@ -1,22 +1,29 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Onis_Luck</title>
+    <title>My Website</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Welcome</h1>
-    <p>This is home. Where do you want to go?:</p>
+    <h1>Welcome to My Site</h1>
+    <p>This is a homepage. Here's what I make:</p>
     <ul>
-      <li><a href="museum.html">Museum</a></li>
-      <li><a href="concerthall.html">Concert Hall</a></li>
-      <li><a href="library.html">Library</a></li>
+      <li><a href="studies.html">Studies</a></li>
+      <li><a href="music.html">Music</a></li>
+      <li><a href="signal.html">Signal Flow</a></li>
     </ul>
 
-    <audio autoplay loop muted>
-      <source src="your-audio-file.mp3" type="audio/mpeg" />
-      Your browser does not support the audio element.
-    </audio>
+    <script>
+      window.addEventListener("load", () => {
+        const audio = new Audio("your-audio-file.mp3"); // replace with your actual filename
+        audio.autoplay = true;
+        audio.loop = true;
+        audio.volume = 1;
+        audio.play().catch((e) => {
+          console.log("Autoplay blocked:", e);
+        });
+      });
+    </script>
   </body>
 </html>
