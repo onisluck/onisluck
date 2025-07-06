@@ -4,6 +4,67 @@
     <title>Character - ONIS LUCK</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: 'uncut', sans-serif;
+        background: url('/media/abbeheir.svg') no-repeat center center fixed;
+        background-size: cover;
+        color: #222;
+        padding: 2rem;
+      }
+
+      .matrix-box {
+        max-width: 800px;
+        padding: 0;
+      }
+
+      .main-header {
+        font-size: 4rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.1;
+      }
+
+      .grid-links {
+        display: grid;
+        border-top: none;
+        border-left: none;
+      }
+
+      .grid-links.vertical {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-links.horizontal {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+
+      .grid-links a {
+        border-bottom: 2px solid rgba(0, 0, 0, 0.7);
+        border-right: 2px solid rgba(0, 0, 0, 0.7);
+        text-align: left;
+        padding: 0.8rem;
+        color: darkblue;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .grid-links a:hover {
+        background-color: rgba(0, 0, 139, 0.1);
+        text-decoration: underline;
+      }
+
+      #draggable-img {
+        position: absolute;
+        top: 200px;
+        left: 200px;
+        width: 150px;
+        height: auto;
+        z-index: 10;
+        cursor: grab;
+        user-select: none;
+      }
+    </style>
   </head>
   <body>
     <div id="main-content">
