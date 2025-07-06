@@ -4,24 +4,69 @@
     <title>My Website</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="style.css" />
+    <style>
+      #start-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: black;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 10;
+      }
+
+      #main-content {
+        display: none;
+      }
+
+      button {
+        font-size: 1.5rem;
+        padding: 0.5rem 1.5rem;
+        background: white;
+        color: black;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        margin-top: 1rem;
+      }
+
+      button:hover {
+        background: #eee;
+      }
+    </style>
   </head>
   <body>
-    <h1>Welcome to My Site</h1>
-    <p>This is a homepage. Here's what I make:</p>
-    <ul>
-      <li><a href="studies.html">Studies</a></li>
-      <li><a href="music.html">Music</a></li>
-      <li><a href="signal.html">Signal Flow</a></li>
-    </ul>
+    <div id="start-screen">
+      <h1>Welcome</h1>
+      <button id="start-button">Enter</button>
+    </div>
+
+    <div id="main-content">
+      <h1>Welcome to My Site</h1>
+      <p>This is a homepage. Here's what I make:</p>
+      <ul>
+        <li><a href="studies.html">Studies</a></li>
+        <li><a href="music.html">Music</a></li>
+        <li><a href="signal.html">Signal Flow</a></li>
+      </ul>
+    </div>
 
     <script>
-      window.addEventListener("load", () => {
-        const audio = new Audio("your-audio-file.mp3"); // replace with your actual filename
-        audio.autoplay = true;
-        audio.loop = true;
-        audio.volume = 1;
-        audio.play().catch((e) => {
-          console.log("Autoplay blocked:", e);
+      const startBtn = document.getElementById("start-button");
+      const audio = new Audio("your-audio-file.mp3"); // Replace with your actual filename
+      audio.loop = true;
+
+      startBtn.addEventListener("click", () => {
+        audio.play().then(() => {
+          document.getElementById("start-screen").style.display = "none";
+          document.getElementById("main-content").style.display = "block";
+        }).catch(err => {
+          alert("Autoplay failed: " + err);
         });
       });
     </script>
