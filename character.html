@@ -1,24 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>Character | ONIS LUCK</title>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="style.css" />
+    <title>Character | ONIS LUCK</title>
+    <style>
+      @font-face {
+        font-family: 'uncut';
+        src: url('/fonts/uncut.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'uncut', sans-serif;
+        background: white;
+        color: #222;
+        padding: 2rem;
+      }
+
+      .matrix-box {
+        max-width: 800px;
+        margin: auto;
+      }
+
+      .main-header {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .grid-links {
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .matrix {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        border-left: none;
+        border-top: none;
+      }
+
+      .vertical {
+        grid-template-columns: 1fr;
+        margin-top: 2rem;
+      }
+
+      a {
+        color: darkblue;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 3rem;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.7);
+        border-right: 2px solid rgba(0, 0, 0, 0.7);
+        padding: 0 0.5rem;
+        box-sizing: border-box;
+        user-select: none;
+        background: transparent;
+      }
+
+      a:hover {
+        background-color: rgba(0, 0, 139, 0.1);
+        text-decoration: underline;
+      }
+    </style>
   </head>
-  <body class="character-page">
+  <body>
     <div id="main-content">
       <div class="matrix-box">
         <h1 class="main-header">Character</h1>
 
         <div class="grid-links matrix">
-          <a href="https://twitter.com/yourhandle" target="_blank">Twitter</a>
-          <a href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
+          <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer">Twitter</a>
+          <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="mailto:onisluck@proton.me">Email</a>
-          <a href="https://github.com/yourprofile" target="_blank">GitHub</a>
+          <a href="https://github.com/yourprofile" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
 
-        <div class="grid-links vertical" style="margin-top: 2rem;">
+        <div class="grid-links vertical">
           <a href="/">Return to Index</a>
+          <a href="library.html">Library</a>
         </div>
       </div>
     </div>
