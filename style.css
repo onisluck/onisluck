@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'uncut';
-  src: url('fonts/uncut.otf') format('otf');
+  src: url('/fonts/uncut.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
 }
