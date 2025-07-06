@@ -6,12 +6,77 @@
 }
 
 body {
+  margin: 0;
   font-family: 'uncut', sans-serif;
-  background: #f0f0f0;
+  background: url('/media/abbeheir.svg') no-repeat center center fixed;
+  background-size: cover;
   color: #222;
   padding: 2rem;
 }
 
+#start-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 999;
+}
+
+#main-content {
+  display: none;
+}
+
+#start-button {
+  font-size: 1.2rem;
+  padding: 0.6rem 1.4rem;
+  margin-top: 1rem;
+  border: none;
+  background: white;
+  color: black;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#start-button:hover {
+  background: #ddd;
+}
+
 a {
   color: darkblue;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.links li {
+  margin-bottom: 0.6rem;
+}
+
+.matrix-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 2rem;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  max-width: 600px;
+  margin: 2rem auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.main-header {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
 }

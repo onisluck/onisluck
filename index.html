@@ -4,73 +4,6 @@
     <title>ONIS LUCK</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="style.css" />
-    <style>
-      @font-face {
-        font-family: 'Uncut';
-        src: url('/fonts/uncut.otf') format('opentype');
-        font-weight: normal;
-        font-style: normal;
-      }
-
-      body {
-        margin: 0;
-        font-family: 'Uncut', sans-serif;
-        background: url('/media/heir.svg') no-repeat center center fixed;
-        background-size: cover;
-        color: #222;
-        padding: 2rem;
-      }
-
-      #start-screen {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.85);
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        z-index: 999;
-      }
-
-      #main-content {
-        display: none;
-      }
-
-      #start-button {
-        font-size: 1.2rem;
-        padding: 0.6rem 1.4rem;
-        margin-top: 1rem;
-        border: none;
-        background: white;
-        color: black;
-        border-radius: 6px;
-        cursor: pointer;
-      }
-
-      #start-button:hover {
-        background: #ddd;
-      }
-
-      .links {
-        list-style: none;
-        padding: 0;
-        margin: 1rem 0;
-      }
-
-      .links li {
-        margin-bottom: 0.6rem;
-      }
-
-      a {
-        color: darkblue;
-        text-decoration: none;
-      }
-
-      a:hover {
-        text-decoration: underline;
-      }
-    </style>
   </head>
   <body>
     <!-- START SCREEN -->
@@ -81,14 +14,15 @@
 
     <!-- MAIN PAGE CONTENT -->
     <div id="main-content">
-      <h1>ONIS LUCK</h1>
-      <p></p>
-      <ul class="links">
-        <li><a href="id.html">ID</a></li>
-        <li><a href="museum.html">museum</a></li>
-        <li><a href="auditorium.html">auditorium</a></li>
-        <li><a href="library.html">SUPEREGO</a></li>
-      </ul>
+      <div class="matrix-box">
+        <h1 class="main-header">ONIS LUCK</h1>
+        <ul class="links">
+          <li><a href="id.html">ID</a></li>
+          <li><a href="museum.html">museum</a></li>
+          <li><a href="auditorium.html">auditorium</a></li>
+          <li><a href="library.html">SUPEREGO</a></li>
+        </ul>
+      </div>
     </div>
 
     <script>
