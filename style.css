@@ -1,9 +1,17 @@
+@font-face {
+  font-family: 'MingLiu';
+  src: url('fonts/mingliu.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
 body {
-  font-family: sans-serif;
+  font-family: 'MingLiu', sans-serif;
   background: #f0f0f0;
   color: #222;
   padding: 2rem;
 }
+
 a {
   color: darkblue;
 }
