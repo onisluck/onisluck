@@ -53,11 +53,17 @@ a {
   justify-content: center;
   font-weight: 600;
   height: 3rem;
+  background: rgba(255, 255, 255, 0.3); /* transparent background */
+  backdrop-filter: blur(3px); /* softens what's behind */
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  max-width: 50%; /* cap link width */
+  margin: 0 auto;  /* center horizontally */
+  transition: background-color 0.2s ease;
 }
 
 a:hover {
   text-decoration: underline;
-  background-color: rgba(0, 0, 139, 0.1);
+  background-color: rgba(0, 0, 139, 0.15);
 }
 
 .matrix-box {
@@ -70,24 +76,15 @@ a:hover {
   font-size: 4rem;
   margin: 0 0 1rem 0;
   line-height: 1.1;
+  text-align: center;
 }
 
 /* vertical grid (index page) */
 .grid-links.vertical {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2px;
-  background: #000;
-  padding: 2px;
-}
-
-.grid-links.vertical a {
-  background: #fff;
-  color: #000;
-  padding: 0.8rem 0;
-  user-select: none;
-  box-sizing: border-box;
-  width: 100%;
+  gap: 0.6rem;
+  padding: 0;
 }
 
 /* matrix grid (character page) */
@@ -95,15 +92,17 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 2px;
-  background: #000;
+  background: transparent;
   padding: 2px;
 }
 
 .grid-links.matrix a {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.3);
   color: #000;
   padding: 0.8rem 0;
   user-select: none;
   box-sizing: border-box;
   text-align: center;
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(0, 0, 0, 0.2);
 }
