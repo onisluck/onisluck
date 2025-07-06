@@ -57,39 +57,36 @@ a {
 
 a:hover {
   text-decoration: underline;
-  background-color: rgba(0,0,139,0.1);
+  background-color: rgba(0, 0, 139, 0.1);
 }
 
 .matrix-box {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 1.5rem;
-  border-radius: 8px;
+  /* removed outer border & shadow */
+  background: transparent;
   max-width: 800px;
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
-  /* not centered, flows naturally */
+  padding: 0; /* no padding */
 }
 
 .main-header {
-  font-size: 3.2rem;
-  margin-bottom: 1rem;
+  font-size: 4rem;      /* much bigger header */
+  margin: 0 0 1rem 0;   /* remove weird space above and add margin below */
+  line-height: 1.1;
 }
 
 /* grid container for links */
 .grid-links {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0; /* gaps replaced by borders */
-  border-top: 1px solid rgba(0,0,0,0.2);
-  border-left: 1px solid rgba(0,0,0,0.2);
-  border-radius: 6px;
-  overflow: hidden;
+  gap: 0;               /* no gaps, we use borders */
+  border-top: none;     /* no outer border */
+  border-left: none;    /* no outer border */
+  border-radius: 0;
 }
 
 /* grid items: links */
 .grid-links a {
-  border-bottom: 1px solid rgba(0,0,0,0.2);
-  border-right: 1px solid rgba(0,0,0,0.2);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.7); /* darker border lines */
+  border-right: 2px solid rgba(0, 0, 0, 0.7);
   text-align: center;
   padding: 0.8rem 0;
   box-sizing: border-box;
