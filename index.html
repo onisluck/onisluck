@@ -32,14 +32,24 @@
       const audio = new Audio("/audio/coolsquadron3.mp3");
       audio.loop = true;
 
-      startBtn.addEventListener("click", () => {
-        audio.play().then(() => {
-          startScreen.style.display = "none";
-          mainContent.style.display = "block";
-        }).catch(err => {
-          alert("Autoplay blocked: " + err.message);
+      function showMainContent() {
+        startScreen.style.display = "none";
+        mainContent.style.display = "block";
+        audio.play().catch(() => {});
+      }
+
+      // If ?skipstart=1 is present, skip start screen and autoplay audio
+      if (new URLSearchParams(window.location.search).get("skipstart") === "1") {
+        showMainContent();
+      } else {
+        startBtn.addEventListener("click", () => {
+          audio.play().then(() => {
+            showMainContent();
+          }).catch(err => {
+            alert("Autoplay blocked: " + err.message);
+          });
         });
-      });
+      }
     </script>
   </body>
 </html>

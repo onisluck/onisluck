@@ -12,6 +12,7 @@ body {
   background-size: cover;
   color: #222;
   padding: 2rem;
+  text-align: left;
 }
 
 #start-screen {
@@ -24,6 +25,7 @@ body {
   justify-content: center;
   flex-direction: column;
   z-index: 999;
+  text-align: center; /* keep button/text centered here */
 }
 
 #main-content {
@@ -47,7 +49,7 @@ body {
 
 .matrix-box {
   max-width: 800px;
-  margin: auto;
+  margin: 0; /* no centering */
   background: transparent;
   padding: 0;
 }
@@ -56,6 +58,7 @@ body {
   font-size: 4rem;
   margin: 0 0 1rem 0;
   line-height: 1.1;
+  text-align: left; /* force left */
 }
 
 .grid-links {
@@ -66,29 +69,5 @@ body {
 .grid-links.vertical {
   grid-template-columns: 1fr;
   margin-top: 2rem;
-}
-
-.grid-links.horizontal {
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-}
-
-.grid-links a {
-  color: darkblue;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 3rem;
-  font-weight: 600;
-  border-bottom: 2px solid rgba(0, 0, 0, 0.7);
-  border-right: 2px solid rgba(0, 0, 0, 0.7);
-  padding: 0 0.5rem;
-  box-sizing: border-box;
-  user-select: none;
-  background: transparent;
-}
-
-.grid-links a:hover {
-  background-color: rgba(0, 0, 139, 0.1);
-  text-decoration: underline;
+  text-align: left;
 }
