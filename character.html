@@ -10,7 +10,7 @@
       <div class="matrix-box">
         <h1 class="main-header">Character</h1>
 
-        <!-- HORIZONTAL/LATTICE SOCIAL GRID -->
+        <!-- MATRIX GRID -->
         <div class="grid-links matrix">
           <a href="https://twitter.com/yourhandle" target="_blank">Twitter</a>
           <a href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
@@ -18,12 +18,20 @@
           <a href="https://github.com/yourprofile" target="_blank">GitHub</a>
         </div>
 
-        <!-- OPTIONAL VERTICAL LINK STACK -->
+        <!-- OPTIONAL VERTICAL STACK -->
         <div class="grid-links vertical" style="margin-top: 2rem;">
           <a href="/">Return to Index</a>
           <a href="library.html">Library</a>
         </div>
       </div>
     </div>
+
+    <script>
+      const audio = new Audio("/audio/sap.mp3");
+      audio.loop = true;
+      audio.play().catch((err) => {
+        console.warn("Audio autoplay blocked:", err.message);
+      });
+    </script>
   </body>
 </html>
