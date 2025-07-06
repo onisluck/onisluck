@@ -5,12 +5,19 @@
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="style.css" />
     <style>
+      @font-face {
+        font-family: 'uncut';
+        src: url('/fonts/uncut.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+      }
+
       body {
         margin: 0;
         font-family: 'uncut', sans-serif;
         background: url('/media/abbeheir.svg') no-repeat center center fixed;
         background-size: cover;
-        color: #222;
+        color: #111;
         padding: 2rem;
       }
 
@@ -33,6 +40,7 @@
 
       .grid-links.vertical {
         grid-template-columns: 1fr;
+        margin-bottom: 1rem;
       }
 
       .grid-links.horizontal {
@@ -44,9 +52,10 @@
         border-right: 2px solid rgba(0, 0, 0, 0.7);
         text-align: left;
         padding: 0.8rem;
-        color: darkblue;
+        color: #001133;
         text-decoration: none;
         font-weight: 600;
+        background: rgba(255, 255, 255, 0.7);
       }
 
       .grid-links a:hover {
@@ -58,7 +67,7 @@
         position: absolute;
         top: 200px;
         left: 200px;
-        width: 150px;
+        width: 300px; /* 3x larger */
         height: auto;
         z-index: 10;
         cursor: grab;
