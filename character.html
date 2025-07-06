@@ -14,7 +14,8 @@
       body {
         margin: 0;
         font-family: 'uncut', sans-serif;
-        background: white;
+        background: url('/media/abbeheir.svg') no-repeat center center fixed;
+        background-size: cover;
         color: #222;
         padding: 2rem;
       }
@@ -80,14 +81,14 @@
         </div>
 
         <div class="grid-links vertical">
-          <a href="/">Return to Index</a>
+          <a href="/?skipstart=1">Return to Index</a>
           <a href="library.html">Library</a>
         </div>
       </div>
     </div>
 
     <script>
-      const audio = new Audio("/audio/sap.mp3");
+      const audio = new Audio("/audio/character_theme.mp3");
       audio.loop = true;
       audio.play().catch((err) => {
         console.warn("Audio autoplay blocked:", err.message);

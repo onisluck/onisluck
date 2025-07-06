@@ -4,6 +4,73 @@
     <title>ONIS LUCK</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="style.css" />
+    <style>
+      @font-face {
+        font-family: 'Uncut';
+        src: url('/fonts/uncut.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Uncut', sans-serif;
+        background: url('/media/abbeheir.svg') no-repeat center center fixed;
+        background-size: cover;
+        color: #222;
+        padding: 2rem;
+      }
+
+      #start-screen {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 999;
+      }
+
+      #main-content {
+        display: none;
+      }
+
+      #start-button {
+        font-size: 1.2rem;
+        padding: 0.6rem 1.4rem;
+        margin-top: 1rem;
+        border: none;
+        background: white;
+        color: black;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      #start-button:hover {
+        background: #ddd;
+      }
+
+      .links {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+      }
+
+      .links li {
+        margin-bottom: 0.6rem;
+      }
+
+      a {
+        color: darkblue;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
   </head>
   <body>
     <!-- START SCREEN -->
@@ -16,11 +83,11 @@
     <div id="main-content">
       <div class="matrix-box">
         <h1 class="main-header">ONIS LUCK</h1>
-        <div class="grid-links vertical">
-          <a href="character.html">Character</a>
-          <a href="museum.html">Museum</a>
-          <a href="auditorium.html">Auditorium</a>
-          <a href="library.html">Library</a>
+        <div class="grid-links">
+          <a href="id.html">ID</a>
+          <a href="museum.html">museum</a>
+          <a href="auditorium.html">auditorium</a>
+          <a href="library.html">SUPEREGO</a>
         </div>
       </div>
     </div>
@@ -29,7 +96,7 @@
       const startBtn = document.getElementById("start-button");
       const startScreen = document.getElementById("start-screen");
       const mainContent = document.getElementById("main-content");
-      const audio = new Audio("/audio/coolsquadron3.mp3");
+      const audio = new Audio("/audio/sap.mp3");
       audio.loop = true;
 
       startBtn.addEventListener("click", () => {
@@ -40,6 +107,13 @@
           alert("Autoplay blocked: " + err.message);
         });
       });
+
+      // Auto-skip start screen if "?skipstart=1" present in URL
+      if (new URLSearchParams(window.location.search).get('skipstart') === '1') {
+        startScreen.style.display = 'none';
+        mainContent.style.display = 'block';
+        audio.play().catch(() => {}); // silently catch autoplay block
+      }
     </script>
   </body>
 </html>
