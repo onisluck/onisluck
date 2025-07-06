@@ -1,34 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
   <head>
-    <meta charset="UTF-8" />
     <title>Character | ONIS LUCK</title>
+    <meta charset="UTF-8" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div id="main-content" style="display: block;">
+    <div id="main-content">
       <div class="matrix-box">
-        <h1 class="main-header">Character</h1>
+        <h1 class="main-header">CHARACTER</h1>
 
-        <div class="grid-links horizontal">
-          <a href="https://twitter.com/onisluck" target="_blank" rel="noopener noreferrer">Twitter</a>
-          <a href="https://instagram.com/onisluck" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://github.com/yourprofile" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="">Email: onisluck(at)proton(dot)me</a>
+        <div class="grid-links vertical">
+          <a href="https://twitter.com/yourhandle" target="_blank">Twitter</a>
+          <a href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
+          <a href="https://github.com/yourhandle" target="_blank">GitHub</a>
+          <a href="index.html">Return to Index</a>
         </div>
 
-        <div class="grid-links vertical" style="margin-top: 2rem;">
-          <a href="/?skipstart=1">Return to Index</a>
-          <a href="library.html">Library</a>
+        <div class="grid-links horizontal" style="margin-top: 2rem;">
+          <a href="#">Personality</a>
+          <a href="#">Skills</a>
+          <a href="#">Inventory</a>
+          <a href="#">Lore</a>
         </div>
       </div>
     </div>
 
+    <!-- Draggable image -->
+    <img src="/media/draggable.png" id="draggable-img" alt="drag me" />
+
     <script>
+      // Background audio for this page
       const audio = new Audio("/audio/sap.mp3");
       audio.loop = true;
-      audio.play().catch((err) => {
-        console.warn("Audio autoplay blocked:", err.message);
+      audio.play().catch(err => {
+        console.warn("Autoplay blocked:", err.message);
+      });
+
+      // Draggable logic
+      const dragImg = document.getElementById("draggable-img");
+      let offsetX, offsetY, isDragging = false;
+
+      dragImg.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        offsetX = e.clientX - dragImg.offsetLeft;
+        offsetY = e.clientY - dragImg.offsetTop;
+        dragImg.style.position = "absolute";
+        dragImg.style.zIndex = 1000;
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        if (isDragging) {
+          dragImg.style.left = `${e.clientX - offsetX}px`;
+          dragImg.style.top = `${e.clientY - offsetY}px`;
+        }
+      });
+
+      document.addEventListener("mouseup", () => {
+        isDragging = false;
       });
     </script>
   </body>
