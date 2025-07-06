@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Character | ONIS LUCK</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- START SCREEN -->
+    <div id="start-screen">
+      <h1>...</h1>
+      <button id="start-button">Enter</button>
+    </div>
+
+    <!-- MAIN PAGE CONTENT -->
+    <div id="main-content">
+      <div class="matrix-box">
+        <h1 class="main-header">Character</h1>
+        <div class="grid-links matrix">
+          <a href="https://twitter.com/yourhandle" target="_blank">Twitter</a>
+          <a href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
+          <a href="mailto:onisluck@proton.me">Email</a>
+          <a href="https://github.com/yourprofile" target="_blank">GitHub</a>
+          <a href="/">Back to Index</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const startBtn = document.getElementById("start-button");
+      const startScreen = document.getElementById("start-screen");
+      const mainContent = document.getElementById("main-content");
+      const audio = new Audio("/audio/coolsquadron3.mp3");
+      audio.loop = true;
+
+      startBtn.addEventListener("click", () => {
+        audio.play().then(() => {
+          startScreen.style.display = "none";
+          mainContent.style.display = "block";
+        }).catch(err => {
+          alert("Autoplay blocked: " + err.message);
+        });
+      });
+    </script>
+  </body>
+</html>
