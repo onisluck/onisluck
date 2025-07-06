@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Character | ONIS LUCK</title>
+    <title>Character - ONIS LUCK</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -14,50 +14,44 @@
           <a href="https://twitter.com/yourhandle" target="_blank">Twitter</a>
           <a href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
           <a href="https://github.com/yourhandle" target="_blank">GitHub</a>
-          <a href="index.html">Return to Index</a>
         </div>
 
-        <div class="grid-links horizontal" style="margin-top: 2rem;">
-          <a href="#">Personality</a>
-          <a href="#">Skills</a>
-          <a href="#">Inventory</a>
-          <a href="#">Lore</a>
+        <div class="grid-links horizontal">
+          <a href="index.html">Return to Index</a>
+          <a href="museum.html">Museum</a>
+          <a href="auditorium.html">Auditorium</a>
         </div>
       </div>
     </div>
 
-    <!-- Draggable image -->
-    <img src="/media/draggable.png" id="draggable-img" alt="drag me" />
+    <img src="/media/your-image.png" id="draggable-img" alt="draggable image" />
 
     <script>
-      // Background audio for this page
-      const audio = new Audio("/audio/sap.mp3");
+      const audio = new Audio("/audio/character-theme.mp3");
       audio.loop = true;
       audio.play().catch(err => {
         console.warn("Autoplay blocked:", err.message);
       });
 
-      // Draggable logic
       const dragImg = document.getElementById("draggable-img");
-      let offsetX, offsetY, isDragging = false;
+      let offsetX = 0, offsetY = 0;
+      let dragging = false;
 
-      dragImg.addEventListener("mousedown", (e) => {
-        isDragging = true;
-        offsetX = e.clientX - dragImg.offsetLeft;
-        offsetY = e.clientY - dragImg.offsetTop;
-        dragImg.style.position = "absolute";
-        dragImg.style.zIndex = 1000;
+      dragImg.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        offsetX = e.clientX - dragImg.getBoundingClientRect().left;
+        offsetY = e.clientY - dragImg.getBoundingClientRect().top;
+        dragImg.setPointerCapture(e.pointerId);
       });
 
-      document.addEventListener("mousemove", (e) => {
-        if (isDragging) {
-          dragImg.style.left = `${e.clientX - offsetX}px`;
-          dragImg.style.top = `${e.clientY - offsetY}px`;
-        }
+      dragImg.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        dragImg.style.left = `${e.clientX - offsetX}px`;
+        dragImg.style.top = `${e.clientY - offsetY}px`;
       });
 
-      document.addEventListener("mouseup", () => {
-        isDragging = false;
+      dragImg.addEventListener("pointerup", () => {
+        dragging = false;
       });
     </script>
   </body>
