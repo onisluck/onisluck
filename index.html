@@ -5,47 +5,54 @@
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="style.css" />
     <style>
+      body {
+        margin: 0;
+        font-family: sans-serif;
+        background: #f0f0f0;
+        color: #222;
+        padding: 2rem;
+      }
+
       #start-screen {
         position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        inset: 0;
         background: black;
         color: white;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-direction: column;
-        z-index: 10;
+        z-index: 999;
       }
 
       #main-content {
         display: none;
       }
 
-      button {
-        font-size: 1.5rem;
-        padding: 0.5rem 1.5rem;
+      #start-button {
+        font-size: 1.2rem;
+        padding: 0.6rem 1.4rem;
+        margin-top: 1rem;
+        border: none;
         background: white;
         color: black;
-        border: none;
+        border-radius: 6px;
         cursor: pointer;
-        border-radius: 8px;
-        margin-top: 1rem;
       }
 
-      button:hover {
-        background: #eee;
+      #start-button:hover {
+        background: #ddd;
       }
     </style>
   </head>
   <body>
+    <!-- START SCREEN -->
     <div id="start-screen">
       <h1>Welcome</h1>
       <button id="start-button">Enter</button>
     </div>
 
+    <!-- MAIN PAGE CONTENT -->
     <div id="main-content">
       <h1>Welcome to My Site</h1>
       <p>This is a homepage. Here's what I make:</p>
@@ -58,15 +65,17 @@
 
     <script>
       const startBtn = document.getElementById("start-button");
-      const audio = new Audio("your-audio-file.mp3"); // Replace with your actual filename
+      const startScreen = document.getElementById("start-screen");
+      const mainContent = document.getElementById("main-content");
+      const audio = new Audio("your-audio-file.mp3"); // Replace with real filename
       audio.loop = true;
 
       startBtn.addEventListener("click", () => {
         audio.play().then(() => {
-          document.getElementById("start-screen").style.display = "none";
-          document.getElementById("main-content").style.display = "block";
+          startScreen.style.display = "none";
+          mainContent.style.display = "block";
         }).catch(err => {
-          alert("Autoplay failed: " + err);
+          alert("Autoplay blocked: " + err.message);
         });
       });
     </script>
