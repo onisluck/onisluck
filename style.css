@@ -1,13 +1,13 @@
 @font-face {
-  font-family: 'zaslia';
-  src: url('/fonts/zaslia.regular.otf') format('opentype');
+  font-family: 'new';
+  src: url('/fonts/new.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
 }
 
 body {
   margin: 0;
-  font-family: 'zaslia', sans-serif;
+  font-family: 'new', sans-serif;
   background: url('/media/abbeheir.svg') no-repeat center center fixed;
   background-size: cover;
   color: #222;
