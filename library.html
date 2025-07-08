@@ -1,13 +1,128 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Studies</title>
+    <title>Library</title>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="style.css" />
+    <style>
+      @font-face {
+        font-family: 'new';
+        src: url('/fonts/new.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'new', sans-serif;
+        background: url('/media/library.svg') no-repeat center center fixed;
+        background-size: cover;
+        color: #111;
+        padding: 2rem;
+      }
+
+      .matrix-box {
+        max-width: 800px;
+        padding: 0;
+      }
+
+      .main-header {
+        font-size: 4rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.1;
+      }
+
+      .grid-links {
+        display: grid;
+        border-top: none;
+        border-left: none;
+      }
+
+      .grid-links.vertical {
+        grid-template-columns: 1fr;
+        margin-bottom: 1rem;
+      }
+
+      .grid-links.horizontal {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+
+      .grid-links a {
+        border-bottom: 2px solid rgba(0, 0, 0, 0.7);
+        border-right: 2px solid rgba(0, 0, 0, 0.7);
+        text-align: left;
+        padding: 0.8rem;
+        color: #001133;
+        text-decoration: none;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      .grid-links a:hover {
+        background-color: rgba(0, 0, 139, 0.1);
+        text-decoration: underline;
+      }
+
+      #draggable-img {
+        position: absolute;
+        top: 200px;
+        left: 200px;
+        width: 300px;
+        height: auto;
+        z-index: 10;
+        cursor: grab;
+        user-select: none;
+      }
+    </style>
   </head>
   <body>
-    <h1>Studies</h1>
-    <p>This page will list my ideas or writings.</p>
-    <a href="index.html">← Back</a>
+    <div id="main-content">
+      <div class="matrix-box">
+        <h1 class="main-header">Library</h1>
+
+        <div class="grid-links vertical">
+          <a href="https://google.com" target="_blank">Game Theory</a>
+          <a href="https://google.com" target="_blank">Design Principles</a>
+          <a href="https://google.com" target="_blank">Social Situations</a>
+          <a href="https://google.com" target="_blank">Bowling Alone</a>
+        </div>
+
+        <div class="grid-links horizontal">
+          <a href="index.html">Entrance</a>
+          <a href="museum.html">Museum</a>
+          <a href="auditorium.html">Auditorium</a>
+        </div>
+      </div>
+    </div>
+
+    <img src="/media/draggable2.png" id="draggable-img" alt="draggable image" />
+
+    <script>
+      const audio = new Audio("/audio/library.mp3");
+      audio.loop = true;
+      audio.play().catch(err => {
+        console.warn("Autoplay blocked:", err.message);
+      });
+
+      const dragImg = document.getElementById("draggable-img");
+      let offsetX = 0, offsetY = 0;
+      let dragging = false;
+
+      dragImg.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        offsetX = e.clientX - dragImg.getBoundingClientRect().left;
+        offsetY = e.clientY - dragImg.getBoundingClientRect().top;
+        dragImg.setPointerCapture(e.pointerId);
+      });
+
+      dragImg.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        dragImg.style.left = `${e.clientX - offsetX}px`;
+        dragImg.style.top = `${e.clientY - offsetY}px`;
+      });
+
+      dragImg.addEventListener("pointerup", () => {
+        dragging = false;
+      });
+    </script>
   </body>
 </html>
