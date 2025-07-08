@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'new';
-  src: url('/fonts/new.otf') format('opentype');
+  src: url('/fonts/SIMSUN.ttf') format('opentype');
   font-weight: normal;
   font-style: normal;
 }
@@ -109,7 +109,7 @@ body {
 
 /* draggable image styling */
 #draggable-img {
-  width: 100px;
+  width: 200px;
   height: auto;
   position: absolute;
   top: 2rem;
