@@ -117,11 +117,29 @@
     <img src="/media/draggable.png" id="draggable-img" alt="draggable image" />
 
     <script>
+      const startBtn = document.getElementById("start-button");
+      const startScreen = document.getElementById("start-screen");
+      const mainContent = document.getElementById("main-content");
       const audio = new Audio("/audio/sap.mp3");
       audio.loop = true;
-      audio.play().catch(err => {
-        console.warn("Autoplay blocked:", err.message);
-      });
+
+      function showMainContent() {
+        startScreen.style.display = "none";
+        mainContent.style.display = "block";
+        audio.play().catch(() => {});
+      }
+
+      if (new URLSearchParams(window.location.search).get("skipstart") === "1") {
+        showMainContent();
+      } else {
+        startBtn.addEventListener("click", () => {
+          audio.play().then(() => {
+            showMainContent();
+          }).catch(err => {
+            alert("Autoplay blocked: " + err.message);
+          });
+        });
+      }
 
       const dragImg = document.getElementById("draggable-img");
       let offsetX = 0, offsetY = 0;
@@ -142,16 +160,6 @@
 
       dragImg.addEventListener("pointerup", () => {
         dragging = false;
-      });
-
-      const startBtn = document.getElementById("start-button");
-      const startScreen = document.getElementById("start-screen");
-      const mainContent = document.getElementById("main-content");
-
-      startBtn.addEventListener("click", () => {
-        startScreen.style.display = "none";
-        mainContent.style.display = "block";
-        audio.play().catch(() => {});
       });
     </script>
   </body>
