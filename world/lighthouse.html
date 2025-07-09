@@ -20,6 +20,34 @@
         padding: 2rem;
       }
 
+      #start-screen {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 999;
+        text-align: center;
+      }
+
+      #start-button {
+        font-size: 1.2rem;
+        padding: 0.6rem 1.4rem;
+        margin-top: 1rem;
+        border: none;
+        background: white;
+        color: black;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      #start-button:hover {
+        background: #ddd;
+      }
+
       .matrix-box {
         max-width: 800px;
         padding: 0;
@@ -75,7 +103,14 @@
     </style>
   </head>
   <body>
-    <div id="main-content">
+    <!-- START SCREEN -->
+    <div id="start-screen">
+      <h1>( ) Nothing (X) Something</h1>
+      <button id="start-button">Keep for the Worms</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" style="display: none;">
       <div class="matrix-box">
         <h1 class="main-header">Lighthouse</h1>
 
@@ -97,11 +132,29 @@
     <img src="/media/draglighthouse.gif" id="draggable-img" alt="draggable image" />
 
     <script>
+      const startBtn = document.getElementById("start-button");
+      const startScreen = document.getElementById("start-screen");
+      const mainContent = document.getElementById("main-content");
       const audio = new Audio("/audio/lighthouse.mp3");
       audio.loop = true;
-      audio.play().catch(err => {
-        console.warn("Autoplay blocked:", err.message);
-      });
+
+      function showMainContent() {
+        startScreen.style.display = "none";
+        mainContent.style.display = "block";
+        audio.play().catch(() => {});
+      }
+
+      if (new URLSearchParams(window.location.search).get("skipstart") === "1") {
+        showMainContent();
+      } else {
+        startBtn.addEventListener("click", () => {
+          audio.play().then(() => {
+            showMainContent();
+          }).catch(err => {
+            alert("Autoplay blocked: " + err.message);
+          });
+        });
+      }
 
       const dragImg = document.getElementById("draggable-img");
       let offsetX = 0, offsetY = 0;
