@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ONIS LUCK</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      @font-face {
+        font-family: 'new';
+        src: url('/fonts/SIMSUN.ttf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'new', sans-serif;
+        background: url('/media/forest.svg') no-repeat center center fixed;
+        background-size: cover;
+        color: #111;
+        padding: 2rem;
+      }
+
+      .matrix-box {
+        max-width: 800px;
+        padding: 0;
+      }
+
+      .main-header {
+        font-size: 4rem;
+        margin: 0 0 1rem 0;
+        line-height: 1.1;
+      }
+
+      .grid-links {
+        display: grid;
+        border-top: none;
+        border-left: none;
+      }
+
+      .grid-links.vertical {
+        grid-template-columns: 1fr;
+        margin-bottom: 1rem;
+      }
+
+      .grid-links.horizontal {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+
+      .grid-links a {
+        border-bottom: 2px solid rgba(0, 0, 0, 0.7);
+        border-right: 2px solid rgba(0, 0, 0, 0.7);
+        text-align: left;
+        padding: 0.8rem;
+        color: #001133;
+        text-decoration: none;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      .grid-links a:hover {
+        background-color: rgba(0, 0, 139, 0.1);
+        text-decoration: underline;
+      }
+
+      #draggable-img {
+        position: absolute;
+        top: 200px;
+        left: 200px;
+        width: 300px;
+        height: auto;
+        z-index: 10;
+        cursor: grab;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- START SCREEN -->
+    <div id="start-screen">
+      <h1>( ) Nothing (X) Something</h1>
+      <button id="start-button">Keep for the Worms</button>
+    </div>
+
+    <!-- MAIN PAGE CONTENT -->
+    <div id="main-content" style="display: none;">
+      <div class="matrix-box">
+        <h1 class="main-header">Teleport</h1>
+        <div class="grid-links vertical">
+          <a href="inventory.html">Garden</a>
+          <a href="moment.html">Library</a>
+          <a href="forest.html">Bog</a>
+          <a href="forest.html">Meadow</a>
+          <a href="mirror.html">Houseboat</a>
+          <a href="lighthouse.html">Lighthouse</a>
+          <a href="waterfall.html">Waterfall</a>
+          <a href="garden.html">Desert</a>
+          <a href="library.html">Moon</a>
+          <a href=" "> </a>
+          <a href="index.html">Cognition Interface</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Draggable Image -->
+    <img src="/media/dragforest.gif" id="draggable-img" alt="draggable image" />
+
+    <script>
+      const startBtn = document.getElementById("start-button");
+      const startScreen = document.getElementById("start-screen");
+      const mainContent = document.getElementById("main-content");
+      const audio = new Audio("/audio/forest.wav");
+      audio.loop = true;
+
+      function showMainContent() {
+        startScreen.style.display = "none";
+        mainContent.style.display = "block";
+        audio.play().catch(() => {});
+      }
+
+      // If ?skipstart=1 is present, skip start screen and autoplay audio
+      if (new URLSearchParams(window.location.search).get("skipstart") === "1") {
+        showMainContent();
+      } else {
+        startBtn.addEventListener("click", () => {
+          audio.play().then(() => {
+            showMainContent();
+          }).catch(err => {
+            alert("Autoplay blocked: " + err.message);
+          });
+        });
+      }
+
+      // Draggable Image Logic
+      const dragImg = document.getElementById("draggable-img");
+      let offsetX = 0, offsetY = 0;
+      let dragging = false;
+
+      dragImg.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        offsetX = e.clientX - dragImg.getBoundingClientRect().left;
+        offsetY = e.clientY - dragImg.getBoundingClientRect().top;
+        dragImg.setPointerCapture(e.pointerId);
+      });
+
+      dragImg.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        dragImg.style.left = `${e.clientX - offsetX}px`;
+        dragImg.style.top = `${e.clientY - offsetY}px`;
+      });
+
+      dragImg.addEventListener("pointerup", () => {
+        dragging = false;
+      });
+    </script>
+  </body>
+</html>
