@@ -53,7 +53,7 @@
       }
 
       .matrix-box {
-        max-width: 800px;
+        max-width: 1000px;
         padding: 0;
       }
 
@@ -64,33 +64,24 @@
       }
 
       .entry {
-        margin-bottom: 2rem;
-        background: rgba(255, 255, 255, 0.8);
-        padding: 1rem;
-        border-left: 4px solid #333;
+        display: flex;
+        justify-content: flex-start;
+        align-items: baseline;
+        gap: 1rem;
+        margin-bottom: 0.4rem;
+        padding: 0.2rem 0.4rem;
+        background: rgba(255, 255, 255, 0.7);
+        border-left: 4px solid #222;
       }
 
       .term {
-        font-size: 2rem;
-        font-weight: bold;
+        font-weight: 700;
         color: #001133;
-        margin-bottom: 0.3rem;
-      }
-
-      .part-of-speech {
-        font-style: italic;
-        color: #444;
-        margin-bottom: 0.5rem;
+        min-width: 160px;
       }
 
       .definition {
-        font-size: 1.1rem;
-        margin-bottom: 0.3rem;
-      }
-
-      .example {
-        color: #333;
-        font-style: italic;
+        flex: 1;
         font-size: 1rem;
       }
 
@@ -141,22 +132,17 @@
       <div class="matrix-box">
         <h1 class="main-header">Lexicon</h1>
 
-        <!-- WORD ENTRIES -->
-        <div class="entry">
-          <div class="term">Ineffable</div>
-          <div class="part-of-speech">adjective</div>
-          <div class="definition">Too great or extreme to be expressed in words.</div>
-          <div class="example">"The beauty of the stars was ineffable."</div>
-        </div>
-
-        <div class="entry">
-          <div class="term">Liminal</div>
-          <div class="part-of-speech">adjective</div>
-          <div class="definition">Occupying a position at or on both sides of a boundary or threshold.</div>
-          <div class="example">"She wandered through the liminal space between sleep and waking."</div>
-        </div>
-
-        <!-- Add more entries below here -->
+        <!-- WORD LIST -->
+        <div class="entry"><div class="term">Ineffable</div><div class="definition">Too great to be expressed in words.</div></div>
+        <div class="entry"><div class="term">Liminal</div><div class="definition">At the boundary or threshold of something.</div></div>
+        <div class="entry"><div class="term">Fugue</div><div class="definition">A state of loss of awareness or memory.</div></div>
+        <div class="entry"><div class="term">Noesis</div><div class="definition">The process of pure intellectual insight or intuition.</div></div>
+        <div class="entry"><div class="term">Apophenia</div><div class="definition">Tendency to perceive meaningful patterns in randomness.</div></div>
+        <div class="entry"><div class="term">Numinous</div><div class="definition">Arousing spiritual or mysterious awe.</div></div>
+        <div class="entry"><div class="term">Velleity</div><div class="definition">A wish or inclination that is too weak to act upon.</div></div>
+        <div class="entry"><div class="term">Palimpsest</div><div class="definition">Something reused or altered but still bearing traces of its earlier form.</div></div>
+        <div class="entry"><div class="term">Effulgent</div><div class="definition">Radiating light or brilliance.</div></div>
+        <div class="entry"><div class="term">Aporia</div><div class="definition">An irresolvable internal contradiction or logical disjunction.</div></div>
 
         <!-- NAV LINKS -->
         <div class="grid-links horizontal">
