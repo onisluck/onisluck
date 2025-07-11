@@ -72,15 +72,53 @@
         cursor: grab;
         user-select: none;
       }
+
+      #start-screen {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 999;
+        text-align: center;
+      }
+
+      #start-button {
+        font-size: 1.2rem;
+        padding: 0.6rem 1.4rem;
+        margin-top: 1rem;
+        border: none;
+        background: white;
+        color: black;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      #start-button:hover {
+        background: #ddd;
+      }
+
+      #main-content {
+        display: none;
+      }
     </style>
   </head>
   <body>
+    <!-- START SCREEN -->
+    <div id="start-screen">
+      <h1>( ) Nothing (X) Something</h1>
+      <button id="start-button">Keep for the Worms</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
     <div id="main-content">
       <div class="matrix-box">
         <h1 class="main-header">Cognition Interface</h1>
 
         <div class="grid-links vertical">
-
           <a href="https://google.com" target="_blank">Senses</a>
           <a href="https://google.com" target="_blank">Variables</a>
           <a href="https://google.com" target="_blank">Flowstates</a>
@@ -106,17 +144,33 @@
         </div>
       </div>
     </div>
-	
-    <!-- Power, Influence, Propaganda, Seduction -->
 
     <img src="/media/draglibrary.gif" id="draggable-img" alt="gif not loading" />
 
     <script>
+      const startBtn = document.getElementById("start-button");
+      const startScreen = document.getElementById("start-screen");
+      const mainContent = document.getElementById("main-content");
       const audio = new Audio("/audio/meddler.wav");
       audio.loop = true;
-      audio.play().catch(err => {
-        console.warn("Autoplay blocked:", err.message);
-      });
+
+      function showMainContent() {
+        startScreen.style.display = "none";
+        mainContent.style.display = "block";
+        audio.play().catch(() => {});
+      }
+
+      if (new URLSearchParams(window.location.search).get("skipstart") === "1") {
+        showMainContent();
+      } else {
+        startBtn.addEventListener("click", () => {
+          audio.play().then(() => {
+            showMainContent();
+          }).catch(err => {
+            alert("Autoplay blocked: " + err.message);
+          });
+        });
+      }
 
       const dragImg = document.getElementById("draggable-img");
       let offsetX = 0, offsetY = 0;
