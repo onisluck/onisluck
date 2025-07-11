@@ -6,7 +6,7 @@
     <style>
       @font-face {
         font-family: 'new';
-        src: url('/fonts/new.otf') format('opentype');
+        src: url('/fonts/SIMSUN.ttf') format('opentype');
         font-weight: normal;
         font-style: normal;
       }
@@ -132,8 +132,8 @@
   <body>
     <!-- START SCREEN -->
     <div id="start-screen">
-      <h1>[ Lexicon Entry Portal ]</h1>
-      <button id="start-button">Incant</button>
+      <h1>( ) Nothing (X) Something</h1>
+      <button id="start-button">Keep for the Worms</button>
     </div>
 
     <!-- MAIN CONTENT -->
@@ -141,7 +141,7 @@
       <div class="matrix-box">
         <h1 class="main-header">Lexicon</h1>
 
-        <!-- WORD ENTRY -->
+        <!-- WORD ENTRIES -->
         <div class="entry">
           <div class="term">Ineffable</div>
           <div class="part-of-speech">adjective</div>
@@ -152,11 +152,11 @@
         <div class="entry">
           <div class="term">Liminal</div>
           <div class="part-of-speech">adjective</div>
-          <div class="definition">Occupying a position at, or on both sides of, a boundary or threshold.</div>
+          <div class="definition">Occupying a position at or on both sides of a boundary or threshold.</div>
           <div class="example">"She wandered through the liminal space between sleep and waking."</div>
         </div>
 
-        <!-- Add more entries here -->
+        <!-- Add more entries below here -->
 
         <!-- NAV LINKS -->
         <div class="grid-links horizontal">
@@ -168,9 +168,8 @@
     </div>
 
     <!-- DRAGGABLE IMAGE -->
-    <img src="/media/draggable-lexicon.gif" id="draggable-img" alt="draggable lexicon sprite" />
+    <img src="/media/draggable-lexicon.gif" id="draggable-img" alt="draggable image" />
 
-    <!-- SCRIPT BLOCK -->
     <script>
       const startBtn = document.getElementById("start-button");
       const startScreen = document.getElementById("start-screen");
@@ -196,7 +195,6 @@
         });
       }
 
-      // Draggable image behavior
       const dragImg = document.getElementById("draggable-img");
       let offsetX = 0, offsetY = 0;
       let dragging = false;
