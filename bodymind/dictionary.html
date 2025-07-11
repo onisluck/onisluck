@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>One Fluid Motion</title>
+    <title>Lexicon - ONIS LUCK</title>
     <meta charset="UTF-8" />
     <style>
       @font-face {
         font-family: 'new';
-        src: url('/fonts/SIMSUN.ttf') format('opentype');
+        src: url('/fonts/new.otf') format('opentype');
         font-weight: normal;
         font-style: normal;
       }
@@ -14,10 +14,42 @@
       body {
         margin: 0;
         font-family: 'new', sans-serif;
-        background: url('/media/library.svg') no-repeat center center fixed;
+        background: url('/media/lexiconbg.svg') no-repeat center center fixed;
         background-size: cover;
         color: #111;
         padding: 2rem;
+      }
+
+      #start-screen {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 999;
+        text-align: center;
+      }
+
+      #start-button {
+        font-size: 1.2rem;
+        padding: 0.6rem 1.4rem;
+        margin-top: 1rem;
+        border: none;
+        background: white;
+        color: black;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      #start-button:hover {
+        background: #ddd;
+      }
+
+      #main-content {
+        display: none;
       }
 
       .matrix-box {
@@ -27,23 +59,46 @@
 
       .main-header {
         font-size: 4rem;
-        margin: 0 0 1rem 0;
+        margin: 0 0 2rem 0;
         line-height: 1.1;
       }
 
-      .grid-links {
-        display: grid;
-        border-top: none;
-        border-left: none;
+      .entry {
+        margin-bottom: 2rem;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 1rem;
+        border-left: 4px solid #333;
       }
 
-      .grid-links.vertical {
-        grid-template-columns: 1fr;
-        margin-bottom: 1rem;
+      .term {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #001133;
+        margin-bottom: 0.3rem;
+      }
+
+      .part-of-speech {
+        font-style: italic;
+        color: #444;
+        margin-bottom: 0.5rem;
+      }
+
+      .definition {
+        font-size: 1.1rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .example {
+        color: #333;
+        font-style: italic;
+        font-size: 1rem;
       }
 
       .grid-links.horizontal {
+        display: grid;
         grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        margin-top: 2rem;
+        gap: 0;
       }
 
       .grid-links a {
@@ -75,38 +130,73 @@
     </style>
   </head>
   <body>
+    <!-- START SCREEN -->
+    <div id="start-screen">
+      <h1>[ Lexicon Entry Portal ]</h1>
+      <button id="start-button">Incant</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
     <div id="main-content">
       <div class="matrix-box">
-        <h1 class="main-header">Cognition Interface</h1>
+        <h1 class="main-header">Lexicon</h1>
 
-        <div class="grid-links vertical">
-          <a href="https://google.com" target="_blank">Causality</a>
-          <a href="https://google.com" target="_blank">Gestalt</a>
-          <a href="https://google.com" target="_blank">Linguistics</a>
-          <a href="https://google.com" target="_blank">Metacognition</a>
-          <a href="https://google.com" target="_blank">Homeostasis</a>
-          <a href="https://google.com" target="_blank">Emergence</a>
-          <a href="https://google.com" target="_blank">Flow State</a>
-          <a href="https://google.com" target="_blank">Heuristics</a>
+        <!-- WORD ENTRY -->
+        <div class="entry">
+          <div class="term">Ineffable</div>
+          <div class="part-of-speech">adjective</div>
+          <div class="definition">Too great or extreme to be expressed in words.</div>
+          <div class="example">"The beauty of the stars was ineffable."</div>
         </div>
 
+        <div class="entry">
+          <div class="term">Liminal</div>
+          <div class="part-of-speech">adjective</div>
+          <div class="definition">Occupying a position at, or on both sides of, a boundary or threshold.</div>
+          <div class="example">"She wandered through the liminal space between sleep and waking."</div>
+        </div>
+
+        <!-- Add more entries here -->
+
+        <!-- NAV LINKS -->
         <div class="grid-links horizontal">
-          <a href="index.html">Cognition Interface</a>
+          <a href="/index.html">Cognition Interface</a>
           <a href="/world.html">Teleport</a>
-          <a href="/library/dictionary" target="_blank">Dictionary</a>
+          <a href="/auditorium.html">Auditorium</a>
         </div>
       </div>
     </div>
 
-    <img src="/media/draglibrary.gif" id="draggable-img" alt="gif not loading" />
+    <!-- DRAGGABLE IMAGE -->
+    <img src="/media/draggable-lexicon.gif" id="draggable-img" alt="draggable lexicon sprite" />
 
+    <!-- SCRIPT BLOCK -->
     <script>
-      const audio = new Audio("/audio/library.mp3");
+      const startBtn = document.getElementById("start-button");
+      const startScreen = document.getElementById("start-screen");
+      const mainContent = document.getElementById("main-content");
+      const audio = new Audio("/audio/lexicon.mp3");
       audio.loop = true;
-      audio.play().catch(err => {
-        console.warn("Autoplay blocked:", err.message);
-      });
 
+      function showMainContent() {
+        startScreen.style.display = "none";
+        mainContent.style.display = "block";
+        audio.play().catch(() => {});
+      }
+
+      if (new URLSearchParams(window.location.search).get("skipstart") === "1") {
+        showMainContent();
+      } else {
+        startBtn.addEventListener("click", () => {
+          audio.play().then(() => {
+            showMainContent();
+          }).catch(err => {
+            alert("Autoplay blocked: " + err.message);
+          });
+        });
+      }
+
+      // Draggable image behavior
       const dragImg = document.getElementById("draggable-img");
       let offsetX = 0, offsetY = 0;
       let dragging = false;
