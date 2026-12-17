@@ -1,9 +1,10 @@
+html
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <title>Onis Luck</title>
-	<link rel="icon" type="image/png" sizes="32x32" href="/media/onisluck_favicon-32.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/media/onisluck_favicon-32.png">
     <link rel="stylesheet" href="style.css" />
     <style>
       @font-face {
@@ -77,11 +78,9 @@
     </style>
   </head>
   <body>
-    <!-- START SCREEN -->
-	
     <!-- Wishing Well, Ruins,  -->
     <!-- MAIN PAGE CONTENT -->
-	<div id="main-content">
+    <div id="main-content">
       <div class="matrix-box">
         <h1 class="main-header">World</h1>
         <div class="grid-links vertical">
@@ -99,30 +98,9 @@
     <img src="/media/dragforest.gif" id="draggable-img" alt="draggable image" />
 
     <script>
-      const startBtn = document.getElementById("start-button");
-      const startScreen = document.getElementById("start-screen");
-      const mainContent = document.getElementById("main-content");
       const audio = new Audio("/audio/delineate.wav");
       audio.loop = true;
-
-      function showMainContent() {
-        startScreen.style.display = "none";
-        mainContent.style.display = "block";
-        audio.play().catch(() => {});
-      }
-
-      // If ?skipstart=1 is present, skip start screen and autoplay audio
-      if (new URLSearchParams(window.location.search).get("skipstart") === "1") {
-        showMainContent();
-      } else {
-        startBtn.addEventListener("click", () => {
-          audio.play().then(() => {
-            showMainContent();
-          }).catch(err => {
-            alert("Autoplay blocked: " + err.message);
-          });
-        });
-      }
+      audio.play().catch(() => {});
 
       // Draggable Image Logic
       const dragImg = document.getElementById("draggable-img");
